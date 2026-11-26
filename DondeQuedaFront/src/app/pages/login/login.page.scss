@@ -1,0 +1,555 @@
+/* ============================================================
+   Login · Web (diseño de Figma)
+   Colores y medidas tomados directamente del frame 69:39.
+   ============================================================ */
+
+:host {
+  display: block;
+}
+
+/* El fondo crema cubre todo el contenido de Ionic. */
+.login-content {
+  --background: var(--blancopk, #f4e9d8);
+}
+
+/* Contenedor principal: panel verde a la izquierda + formulario a la derecha. */
+.login-page {
+  display: flex;
+  gap: 64px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-left: 24px;
+  background: var(--blancopk, #f4e9d8);
+  color: var(--textopk, #13180e);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ------------------------------------------------------------
+   PANEL IZQUIERDO
+   ------------------------------------------------------------ */
+.promo {
+  display: flex;
+  flex: 0 0 612px;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: 40px 40px 84px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--verdepk, #6b8e23);
+}
+
+.promo__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+}
+
+.promo__brand-icon {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--blancopk, #f4e9d8);
+}
+
+.promo__brand-name {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.promo__eyebrow {
+  margin: 49px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.promo__title {
+  margin: 20px 0 0;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1.44px;
+}
+
+.promo__subtitle {
+  margin: 30px 0 0;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.promo__footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto 0 0;
+  padding-top: 52px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* ------------------------------------------------------------
+   MAPA DECORATIVO (tamaño exacto del diseño: 532 x 316)
+   ------------------------------------------------------------ */
+.map {
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 532px;
+  height: 316px;
+  margin-top: 64px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--blancopk, #f4e9d8);
+}
+
+.map__caption {
+  position: absolute;
+  top: 17px;
+  left: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Calles: barras color café con baja opacidad y distinta rotación. */
+.map__street {
+  position: absolute;
+  border-radius: 14px;
+  background: var(--cafepk, #d98c5f);
+  opacity: 0.22;
+}
+
+.map__street--1 {
+  top: 142px;
+  left: 266px;
+  width: 590px;
+  height: 21px;
+  transform: translate(-50%, -50%) rotate(12deg);
+}
+
+.map__street--2 {
+  top: 163px;
+  left: 39px;
+  width: 21px;
+  height: 400px;
+  transform: translate(-50%, -50%) rotate(12deg);
+}
+
+.map__street--3 {
+  top: 160px;
+  left: 402px;
+  width: 20px;
+  height: 440px;
+  transform: translate(-50%, -50%) rotate(-22deg);
+}
+
+.map__street--4 {
+  top: 177px;
+  left: 274px;
+  width: 600px;
+  height: 20px;
+  transform: translate(-50%, -50%) rotate(-14deg);
+}
+
+.map__street--5 {
+  top: 145px;
+  left: 5px;
+  width: 580px;
+  height: 11px;
+}
+
+/* Zonas verdes */
+.map__park {
+  position: absolute;
+  background: var(--verdepk, #6b8e23);
+}
+
+.map__park--1 {
+  top: 26px;
+  left: 183px;
+  width: 112px;
+  height: 80px;
+  border-radius: 25px;
+  opacity: 0.22;
+}
+
+.map__park--2 {
+  top: 192px;
+  left: 366px;
+  width: 134px;
+  height: 110px;
+  border-radius: 28px;
+  opacity: 0.2;
+}
+
+.map__radius {
+  position: absolute;
+  top: 77px;
+  left: 181px;
+  display: block;
+}
+
+.map__pin {
+  position: absolute;
+  top: 132px;
+  left: 236px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--textopk, #13180e);
+}
+
+/* Etiquetas flotantes del mapa */
+.map__chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 144px;
+  height: 38px;
+  padding-left: 12px;
+  border: 0.7px solid var(--textopk, #13180e);
+  border-radius: 19px;
+  background: var(--blancopk, #f4e9d8);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.map__chip--top {
+  top: 79px;
+  left: 337px;
+}
+
+.map__chip--bottom {
+  top: 221px;
+  left: 33px;
+}
+
+/* ------------------------------------------------------------
+   COLUMNA DEL FORMULARIO
+   ------------------------------------------------------------ */
+.auth {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 48px clamp(24px, 6vw, 140px) 56px;
+}
+
+.auth__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.auth__register {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 24px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.link-strong {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* El formulario queda a 147px del enlace superior (medida del diseño). */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  margin-top: 147px;
+}
+
+.login-form__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-form__intro h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1.08px;
+}
+
+.login-form__intro p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Campos */
+.credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--textopk, #13180e);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__control:focus-within {
+  border-color: var(--verdepk, #6b8e23);
+  box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.16);
+}
+
+.field__control-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--textopk, #13180e);
+  font: inherit;
+  font-size: 14px;
+}
+
+.field__control-input::placeholder {
+  color: var(--textopk, #13180e);
+  opacity: 0.58;
+}
+
+.field__toggle {
+  display: grid;
+  flex: 0 0 20px;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.field__toggle:hover,
+.field__toggle.is-visible {
+  opacity: 0.55;
+}
+
+.field__error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Fila "Recordar sesión" / "¿La olvidaste?" */
+.login-form__options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 22px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.remember__input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.remember__box {
+  display: grid;
+  flex: 0 0 18px;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--verdepk, #6b8e23);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+/* Cuando la casilla está desmarcada, se ve vacía. */
+.remember__input:not(:checked) + .remember__box {
+  border-color: var(--textopk, #13180e);
+  background: transparent;
+}
+
+.remember__input:not(:checked) + .remember__box img {
+  opacity: 0;
+}
+
+.remember__input:focus-visible + .remember__box {
+  outline: 2px solid var(--verdepk, #6b8e23);
+  outline-offset: 2px;
+}
+
+/* Botón + enlace de registro */
+.login-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--textopk, #13180e);
+  color: var(--blancopk, #f4e9d8);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.05s ease;
+}
+
+.submit:hover {
+  opacity: 0.92;
+}
+
+.submit:active {
+  transform: scale(0.995);
+}
+
+.login-form__signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 24px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.login-form__signup a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Pie: privacidad + enlaces legales */
+.auth__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  margin-top: auto;
+  padding-top: 48px;
+}
+
+.auth__privacy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.auth__legal {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.auth__legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.auth__legal a:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE
+   En pantallas pequeñas ocultamos el panel verde y centramos el login.
+   ------------------------------------------------------------ */
+@media (max-width: 1199px) {
+  .login-page {
+    display: block;
+    padding: 0;
+  }
+
+  .promo {
+    display: none;
+  }
+
+  .auth {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 24px 40px;
+  }
+
+  .login-form {
+    margin-top: 56px;
+  }
+
+  .auth__register {
+    justify-content: center;
+  }
+}
