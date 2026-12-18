@@ -1,0 +1,161 @@
+<div class="dq-page">
+  <header class="dq-header">
+    <div class="dq-header__top">
+      <a class="dq-brand" routerLink="/inicio">
+        <span class="dq-brand__mark">
+          <img src="assets/icons/pin.svg" alt="" />
+        </span>
+        <span class="dq-brand__text">
+          <span class="dq-brand__name">DondeQueda?</span>
+          <span class="dq-brand__tagline">Tu guía de negocios locales</span>
+        </span>
+      </a>
+
+      <div class="dq-header__actions">
+        <span class="dq-role-badge">Rol de negocio</span>
+      </div>
+    </div>
+
+    <h1 class="dq-page-title">Mi negocio</h1>
+    @if (publication()) {
+      <p class="dq-page-subtitle">Mantén al día la ficha de tu negocio.</p>
+    } @else {
+      <p class="dq-page-subtitle">Publica tu negocio en el directorio local.</p>
+    }
+  </header>
+
+  <div class="dq-page__body mi-negocio-body">
+    @if (loading()) {
+      <div class="mi-negocio-loading dq-skeleton"></div>
+    } @else if (publication(); as publication) {
+      <section class="dq-section">
+        <div class="dq-section__head">
+          <h2 class="dq-section__title">Tu publicación</h2>
+          <span class="status-badge status-badge--published">
+            <img src="assets/icons/check-filled.svg" alt="" />
+            Publicada
+          </span>
+        </div>
+
+        <article class="publication-card">
+          <img
+            class="publication-card__cover"
+            [src]="publication.coverImage"
+            [alt]="'Portada de ' + publication.name"
+          />
+
+          <div class="publication-card__data">
+            <span class="publication-card__category">{{ publication.categoryName }}</span>
+            <h3 class="publication-card__name">{{ publication.name }}</h3>
+            <p class="publication-card__description">{{ publication.description }}</p>
+          </div>
+
+          <div class="publication-card__contact">
+            <p class="publication-card__row">
+              <img src="assets/icons/pin-outline.svg" alt="" />
+              {{ publication.address }}
+            </p>
+            <p class="publication-card__row">
+              <img src="assets/icons/phone.svg" alt="" />
+              {{ publication.phone }}
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <div class="dq-note">
+        <img src="assets/icons/info.svg" alt="" />
+        <span>Tu ficha aparece en la categoría {{ publication.categoryName }}.</span>
+      </div>
+
+      <a class="dq-btn dq-btn--full" routerLink="/mi-negocio/editar">
+        <img src="assets/icons/edit.svg" alt="" />
+        Editar publicación
+      </a>
+
+      @if (confirmingDelete()) {
+        <div class="delete-confirm">
+          <p>¿Eliminar tu publicación? Dejará de aparecer en el directorio.</p>
+          <div class="delete-confirm__actions">
+            <button class="dq-btn dq-btn--ghost" type="button" (click)="cancelDelete()">
+              Cancelar
+            </button>
+            <button
+              class="dq-btn delete-confirm__danger"
+              type="button"
+              [disabled]="deleting()"
+              (click)="deletePublication()"
+            >
+              {{ deleting() ? 'Eliminando…' : 'Sí, eliminar' }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <button class="delete-link" type="button" (click)="askDelete()">
+          Eliminar publicación
+        </button>
+      }
+    } @else {
+      <section class="dq-section">
+        <div class="dq-section__head">
+          <h2 class="dq-section__title">Tu publicación</h2>
+          <span class="status-badge status-badge--draft">Sin publicar</span>
+        </div>
+
+        <div class="dq-empty">
+          <span class="dq-empty__icon">
+            <img src="assets/icons/store-filled.svg" alt="" />
+          </span>
+          <h3 class="dq-empty__title">Aún no tienes una publicación</h3>
+          <p class="dq-empty__text">
+            Agrega una ficha para que las personas puedan encontrar tu negocio y contactarte.
+          </p>
+        </div>
+      </section>
+
+      <section class="dq-section">
+        <h2 class="dq-section__title">Qué necesitas para publicar</h2>
+
+        <div class="checklist">
+          <div class="checklist__row">
+            <span class="checklist__icon">
+              <img src="assets/icons/image.svg" alt="" />
+            </span>
+            <span class="dq-list__text">
+              <span class="checklist__title">Una foto de portada</span>
+              <span class="checklist__text">Muestra tu local o lo que ofreces.</span>
+            </span>
+          </div>
+          <div class="checklist__row">
+            <span class="checklist__icon">
+              <img src="assets/icons/store-small.svg" alt="" />
+            </span>
+            <span class="dq-list__text">
+              <span class="checklist__title">Datos del negocio</span>
+              <span class="checklist__text">Agrega el nombre, la categoría y una descripción.</span>
+            </span>
+          </div>
+          <div class="checklist__row">
+            <span class="checklist__icon">
+              <img src="assets/icons/pin-outline.svg" alt="" />
+            </span>
+            <span class="dq-list__text">
+              <span class="checklist__title">Dirección y teléfono</span>
+              <span class="checklist__text">Ayuda a tus clientes a llegar o llamarte.</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="dq-note">
+        <img src="assets/icons/info.svg" alt="" />
+        <span>Una publicación por negocio. Puedes editarla después.</span>
+      </div>
+
+      <a class="dq-btn dq-btn--full" routerLink="/mi-negocio/nueva">
+        <img src="assets/icons/plus.svg" alt="" />
+        Crear publicación
+      </a>
+    }
+  </div>
+</div>

@@ -1,0 +1,102 @@
+<div class="dq-page">
+  <header class="dq-header">
+    <div class="dq-header__top">
+      <a class="dq-brand" routerLink="/inicio">
+        <span class="dq-brand__mark">
+          <img src="assets/icons/pin.svg" alt="" />
+        </span>
+        <span class="dq-brand__text">
+          <span class="dq-brand__name">DondeQueda?</span>
+          <span class="dq-brand__tagline">Tu guía de negocios locales</span>
+        </span>
+      </a>
+
+      <div class="dq-header__actions">
+        <button class="dq-icon-button" type="button" aria-label="Ver ubicación">
+          <img src="assets/icons/map.svg" alt="" />
+        </button>
+      </div>
+    </div>
+
+    <h1 class="dq-header__headline">Encuentra lo que necesitas, cerca.</h1>
+
+    <div class="dq-search">
+      <img class="dq-search__icon" src="assets/icons/search.svg" alt="" />
+      <input
+        class="dq-search__input"
+        type="search"
+        placeholder="¿Qué estás buscando hoy?"
+        aria-label="Buscar negocios"
+        [value]="query()"
+        (input)="onSearch($event)"
+      />
+      <button class="dq-search__filter" type="button" aria-label="Filtros">
+        <img src="assets/icons/filter.svg" alt="" />
+      </button>
+    </div>
+  </header>
+
+  <div class="dq-page__body">
+    @if (loading()) {
+      <div class="categories-loading">
+        @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+          <div class="categories-loading__tile dq-skeleton"></div>
+        }
+      </div>
+    } @else {
+      @if (!hasQuery() || visibleCategories().length) {
+        <section class="dq-section">
+          <div class="dq-section__head">
+            <h2 class="dq-section__title">Explora por categoría</h2>
+            <span class="dq-section__meta">
+              {{ visibleCategories().length }}
+              {{ visibleCategories().length === 1 ? 'categoría' : 'categorías' }}
+            </span>
+          </div>
+
+          <div class="dq-category-grid">
+            @for (category of visibleCategories(); track category.id) {
+              <app-category-tile [category]="category" />
+            }
+          </div>
+        </section>
+      }
+
+      @if (hasQuery()) {
+        <section class="dq-section">
+          <div class="dq-section__head">
+            <h2 class="dq-section__title">Negocios encontrados</h2>
+            @if (searching()) {
+              <span class="dq-section__meta">Buscando…</span>
+            }
+          </div>
+
+          @if (results().length) {
+            <div class="business-list">
+              @for (item of results(); track item.id) {
+                <app-business-card [business]="item" />
+              }
+            </div>
+          } @else if (!searching()) {
+            <p class="categories-empty">
+              No encontramos negocios para «{{ query() }}».
+            </p>
+          }
+        </section>
+      } @else {
+        <section class="dq-section">
+          <div class="dq-section__head">
+            <h2 class="dq-section__title">Favoritos de la comunidad</h2>
+            <img src="assets/icons/chevron.svg" alt="" aria-hidden="true" />
+          </div>
+
+          <div class="dq-featured-grid">
+            @for (item of featured(); track item.id) {
+              <app-featured-business [business]="item" />
+            }
+          </div>
+        </section>
+      }
+    }
+  </div>
+</div>

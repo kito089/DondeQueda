@@ -1,0 +1,93 @@
+<div class="dq-page">
+  <header class="dq-header">
+    <div class="dq-header__top">
+      <a class="dq-icon-button" routerLink="/perfil" aria-label="Volver al perfil">
+        <img src="assets/icons/back.svg" alt="" />
+      </a>
+
+      <a class="dq-brand" routerLink="/inicio">
+        <span class="dq-brand__text">
+          <span class="dq-brand__name dq-brand__name--sm">DondeQueda?</span>
+          <span class="dq-brand__tagline">Tu guía de negocios locales</span>
+        </span>
+      </a>
+    </div>
+
+    <h1 class="dq-page-title">Editar perfil</h1>
+    <p class="dq-page-subtitle">Actualiza tu foto y tus datos personales.</p>
+  </header>
+
+  <div class="dq-page__body">
+    <form class="dq-form" [formGroup]="form" (ngSubmit)="save()">
+      <section class="dq-card photo-card">
+        @if (avatarPreview()) {
+          <img class="photo-card__avatar" [src]="avatarPreview()" alt="Foto de perfil" />
+        } @else {
+          <span class="photo-card__avatar photo-card__avatar--empty">
+            <img src="assets/icons/user.svg" alt="" />
+          </span>
+        }
+
+        <div class="photo-card__info">
+          <h2 class="photo-card__title">Foto de perfil</h2>
+          <label class="photo-card__button">
+            <img src="assets/icons/image.svg" alt="" />
+            Cambiar foto
+            <input
+              class="photo-card__input"
+              type="file"
+              accept="image/*"
+              (change)="onPhotoSelected($event)"
+            />
+          </label>
+        </div>
+      </section>
+
+      <section class="edit-fields">
+        <h2 class="edit-fields__title">Datos personales</h2>
+
+        <div class="dq-field">
+          <label class="dq-label" for="nombre">Nombre completo</label>
+          <input
+            id="nombre"
+            class="dq-input"
+            type="text"
+            autocomplete="name"
+            formControlName="name"
+          />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <p class="dq-field__error">Escribe tu nombre (mínimo 2 caracteres).</p>
+          }
+        </div>
+
+        <div class="dq-field">
+          <label class="dq-label" for="correo">Correo electrónico</label>
+          <input
+            id="correo"
+            class="dq-input"
+            type="email"
+            autocomplete="email"
+            formControlName="email"
+          />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <p class="dq-field__error">Escribe un correo válido.</p>
+          }
+        </div>
+
+        <p class="dq-hint">
+          <img src="assets/icons/lock.svg" alt="" />
+          Tu correo no se muestra en tu perfil público.
+        </p>
+      </section>
+
+      <div class="edit-actions">
+        <button class="dq-btn dq-btn--full" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Guardando…' : 'Guardar cambios' }}
+        </button>
+        <button class="dq-btn dq-btn--ghost dq-btn--full" type="button" (click)="cancel()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

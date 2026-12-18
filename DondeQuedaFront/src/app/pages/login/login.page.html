@@ -1,13 +1,4 @@
 <ion-content [fullscreen]="true" class="login-content">
-  <style>
-    .field__control-input::-ms-reveal,
-    .field__control-input::-ms-clear,
-    .field__control-input::-webkit-credentials-auto-fill-button,
-    .field__control-input::-webkit-textfield-decoration-container {
-      display: none;
-    }
-  </style>
-
   <div class="login-page">
     <!-- ============================================================
          PANEL IZQUIERDO (solo escritorio): marca + ilustración del mapa
@@ -108,6 +99,7 @@
                   [type]="showPassword() ? 'text' : 'password'"
                   placeholder="••••••••••"
                   autocomplete="current-password"
+                  formControlName="password"
                 />
                 <button
                   type="button"
@@ -142,8 +134,12 @@
 
           <!-- Botón principal + enlace de registro -->
           <div class="login-form__actions">
-            <button class="submit" type="submit">
-              Iniciar sesión
+            @if (loginError()) {
+              <p class="login-error" role="alert">{{ loginError() }}</p>
+            }
+
+            <button class="submit" type="submit" [disabled]="submitting()">
+              {{ submitting() ? 'Entrando…' : 'Iniciar sesión' }}
               <img src="assets/login/arrow.svg" alt="" width="19" height="19" />
             </button>
 

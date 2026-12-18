@@ -1,0 +1,17 @@
+@let item = business();
+
+<a class="featured-card" [routerLink]="link()" [queryParams]="queryParams()">
+  <img
+    class="featured-card__photo"
+    [src]="item.image"
+    [alt]="'Foto de ' + item.name"
+    loading="lazy"
+  />
+  <span class="featured-card__body">
+    <span class="featured-card__name">{{ item.name }}</span>
+    <span class="featured-card__meta">
+      <img src="assets/icons/star.svg" alt="" />
+      {{ item.rating.toFixed(1) }} · A {{ item.distance }}
+    </span>
+  </span>
+</a>

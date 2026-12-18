@@ -1,0 +1,109 @@
+<div class="dq-page">
+  <header class="dq-header">
+    <div class="dq-header__top">
+      <a class="dq-icon-button" routerLink="/categorias" aria-label="Volver a categorías">
+        <img src="assets/icons/back.svg" alt="" />
+      </a>
+
+      <a class="dq-brand categoria-brand" routerLink="/inicio">
+        <span class="dq-brand__text">
+          <span class="dq-brand__name dq-brand__name--sm">DondeQueda?</span>
+        </span>
+      </a>
+
+      <div class="dq-header__actions">
+        <button class="dq-icon-button" type="button" aria-label="Ver ubicación">
+          <img src="assets/icons/pin.svg" alt="" />
+        </button>
+      </div>
+    </div>
+
+    <h1 class="dq-page-title">{{ category()?.name ?? 'Categoría' }}</h1>
+    <p class="dq-page-subtitle">
+      {{ category()?.subtitle ?? 'Explora los negocios de esta categoría.' }}
+    </p>
+
+    <div class="dq-search">
+      <img class="dq-search__icon" src="assets/icons/search.svg" alt="" />
+      <input
+        class="dq-search__input"
+        type="search"
+        [placeholder]="category()?.searchPlaceholder ?? 'Buscar negocios'"
+        aria-label="Buscar negocios en la categoría"
+        [value]="query()"
+        (input)="onSearch($event)"
+      />
+      <button class="dq-search__filter" type="button" aria-label="Filtros">
+        <img src="assets/icons/filter.svg" alt="" />
+      </button>
+    </div>
+
+    @if (category(); as current) {
+      <div class="dq-chips" role="group" aria-label="Filtros de la categoría">
+        @for (filter of current.filters; track filter) {
+          <button
+            class="dq-chip"
+            type="button"
+            [class.is-active]="activeFilter() === filter"
+            (click)="toggleFilter(filter)"
+          >
+            {{ filter }}
+          </button>
+        }
+      </div>
+    }
+  </header>
+
+  <div class="dq-page__body">
+    @if (notFound()) {
+      <div class="dq-empty">
+        <span class="dq-empty__icon">
+          <img src="assets/icons/store-tile.svg" alt="" />
+        </span>
+        <h2 class="dq-empty__title">Categoría no encontrada</h2>
+        <p class="dq-empty__text">
+          La categoría que buscas no existe o cambió de nombre.
+        </p>
+        <a class="dq-btn dq-btn--ghost" routerLink="/categorias">
+          Ver todas las categorías
+        </a>
+      </div>
+    } @else if (loading()) {
+      <div class="categoria-loading">
+        @for (item of [1, 2, 3]; track item) {
+          <div class="categoria-loading__card dq-skeleton"></div>
+        }
+      </div>
+    } @else if (visibleBusinesses().length) {
+      <section class="dq-section">
+        <div class="dq-section__head">
+          <h2 class="dq-section__title">Negocios cerca de ti</h2>
+          <span class="dq-section__meta">
+            {{ visibleBusinesses().length }} resultados
+          </span>
+        </div>
+
+        <div class="business-list">
+          @for (item of visibleBusinesses(); track item.id) {
+            <app-business-card [business]="item" />
+          }
+        </div>
+      </section>
+    } @else {
+      <div class="dq-empty">
+        <span class="dq-empty__icon">
+          <img src="assets/icons/search.svg" alt="" />
+        </span>
+        <h2 class="dq-empty__title">Sin resultados</h2>
+        <p class="dq-empty__text">
+          Prueba con otra búsqueda o quita los filtros activos.
+        </p>
+        @if (activeFilter()) {
+          <button class="dq-btn dq-btn--ghost" type="button" (click)="clearFilter()">
+            Quitar filtro
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

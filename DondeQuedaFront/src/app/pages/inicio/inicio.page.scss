@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.home-loading {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 8px;
+}
+
+.home-loading__tile {
+  width: 58px;
+  height: 74px;
+  margin: 0 auto;
+}
+
+.business-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .home-loading {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .home-loading {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .business-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}

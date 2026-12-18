@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.dq-brand__name--sm {
+  font-size: 16px;
+}
+
+.dq-page__body {
+  margin: 0;
+}
+
+.photo-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 14px;
+}
+
+.photo-card__avatar {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--cafepk);
+}
+
+.photo-card__avatar--empty {
+  display: grid;
+  place-items: center;
+}
+
+.photo-card__avatar--empty img {
+  width: 30px;
+  opacity: 0.7;
+}
+
+.photo-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.photo-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.photo-card__button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--cafepk);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-card__button img {
+  width: 16px;
+  height: 16px;
+}
+
+.photo-card__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.edit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edit-fields__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.edit-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+@media (min-width: 960px) {
+  .dq-form {
+    max-width: 560px;
+  }
+}

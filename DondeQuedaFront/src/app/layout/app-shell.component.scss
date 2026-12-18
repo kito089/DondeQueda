@@ -1,0 +1,273 @@
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-shell {
+  display: flex;
+  height: 100%;
+  background: var(--surface);
+}
+
+/* ------------------------------------------------------------
+   Barra lateral (solo escritorio)
+   ------------------------------------------------------------ */
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  display: none;
+  flex: 0 0 268px;
+  flex-direction: column;
+  width: 268px;
+  height: 100vh;
+  height: 100dvh;
+  padding: 24px 18px 18px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.app-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 26px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-sidebar__mark {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--verdepk);
+}
+
+.app-sidebar__mark img {
+  width: 22px;
+  height: 22px;
+}
+
+.app-sidebar__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.app-sidebar__brand-text strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.app-sidebar__brand-text small {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.app-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.app-sidebar__link img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.85;
+}
+
+.app-sidebar__link:hover {
+  background: rgba(24, 31, 17, 0.06);
+}
+
+.app-sidebar__link.is-active {
+  background: var(--verdepk);
+  font-weight: 600;
+}
+
+.app-sidebar__spacer {
+  flex: 1;
+}
+
+.app-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.app-sidebar__user:hover {
+  background: rgba(24, 31, 17, 0.04);
+}
+
+.app-sidebar__avatar {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--cafepk);
+}
+
+.app-sidebar__avatar--empty img {
+  width: 20px;
+  opacity: 0.7;
+}
+
+.app-sidebar__user-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.app-sidebar__user-text strong,
+.app-sidebar__user-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-sidebar__user-text strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-sidebar__user-text small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.app-sidebar__foot {
+  margin: 14px 0 0;
+  color: var(--muted-soft);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------
+   Contenido
+   ------------------------------------------------------------ */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(24, 31, 17, 0.28) transparent;
+}
+
+.app-main::-webkit-scrollbar {
+  width: 10px;
+}
+
+.app-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-main::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(24, 31, 17, 0.24);
+  background-clip: content-box;
+}
+
+/* ------------------------------------------------------------
+   Barra inferior (solo móvil)
+   ------------------------------------------------------------ */
+.app-tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.app-tabbar__item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0 2px;
+  color: var(--ink);
+  font-size: 10px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.app-tabbar__item img {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+}
+
+.app-tabbar__pill {
+  position: absolute;
+  top: 0;
+  width: 60px;
+  height: 30px;
+  border-radius: 15px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.app-tabbar__item.is-active {
+  font-weight: 600;
+}
+
+.app-tabbar__item.is-active .app-tabbar__pill {
+  background: var(--verdepk);
+}
+
+/* ------------------------------------------------------------
+   Escritorio
+   ------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .app-sidebar {
+    display: flex;
+  }
+
+  .app-tabbar {
+    display: none;
+  }
+
+  .app-main {
+    padding-bottom: 0;
+  }
+}

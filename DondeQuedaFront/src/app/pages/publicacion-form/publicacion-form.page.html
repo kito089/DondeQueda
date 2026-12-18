@@ -1,0 +1,157 @@
+<div class="dq-page">
+  <header class="dq-header">
+    <div class="dq-header__top">
+      <a class="dq-icon-button" routerLink="/mi-negocio" aria-label="Volver a mi negocio">
+        <img src="assets/icons/back.svg" alt="" />
+      </a>
+
+      <a class="dq-brand" routerLink="/inicio">
+        <span class="dq-brand__text">
+          <span class="dq-brand__name dq-brand__name--sm">DondeQueda?</span>
+          <span class="dq-brand__tagline">Tu guía de negocios locales</span>
+        </span>
+      </a>
+
+      <div class="dq-header__actions">
+        <span class="dq-role-badge">Rol de negocio</span>
+      </div>
+    </div>
+
+    @if (mode() === 'edit') {
+      <h1 class="dq-page-title">Editar publicación</h1>
+      <p class="dq-page-subtitle">Actualiza la información visible en el directorio.</p>
+    } @else {
+      <h1 class="dq-page-title">Nueva publicación</h1>
+      <p class="dq-page-subtitle">Completa la ficha que verán tus clientes.</p>
+    }
+  </header>
+
+  <div class="dq-page__body">
+    @if (notFound()) {
+      <div class="dq-empty">
+        <span class="dq-empty__icon">
+          <img src="assets/icons/store-filled.svg" alt="" />
+        </span>
+        <h2 class="dq-empty__title">No hay una publicación para editar</h2>
+        <p class="dq-empty__text">Crea primero la ficha de tu negocio.</p>
+        <a class="dq-btn" routerLink="/mi-negocio/nueva">Crear publicación</a>
+      </div>
+    } @else if (!loading()) {
+      <form class="dq-form" [formGroup]="form" (ngSubmit)="save()">
+        <section class="dq-card cover-card">
+          @if (coverPreview()) {
+            <img class="cover-card__preview" [src]="coverPreview()" alt="Foto de portada" />
+          } @else {
+            <span class="cover-card__icon">
+              <img src="assets/icons/image-outline.svg" alt="" />
+            </span>
+          }
+
+          <div class="cover-card__info">
+            <h2 class="cover-card__title">Foto de portada</h2>
+            <label class="cover-card__button">
+              {{ coverPreview() ? 'Cambiar foto' : 'Agregar foto' }}
+              <input
+                class="cover-card__input"
+                type="file"
+                accept="image/*"
+                (change)="onCoverSelected($event)"
+              />
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2 class="form-section__title">Datos del negocio</h2>
+
+          <div class="dq-field">
+            <label class="dq-label" for="negocio-nombre">Nombre del negocio</label>
+            <input
+              id="negocio-nombre"
+              class="dq-input"
+              type="text"
+              placeholder="Ej. Tortas el toro"
+              formControlName="name"
+            />
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <p class="dq-field__error">Escribe el nombre del negocio.</p>
+            }
+          </div>
+
+          <div class="dq-field">
+            <label class="dq-label" for="negocio-categoria">Categoría</label>
+            <select id="negocio-categoria" class="dq-select" formControlName="categorySlug">
+              <option value="" disabled>Selecciona una categoría</option>
+              @for (category of categories(); track category.id) {
+                <option [value]="category.slug">{{ category.name }}</option>
+              }
+            </select>
+            @if (form.controls.categorySlug.touched && form.controls.categorySlug.invalid) {
+              <p class="dq-field__error">Elige una categoría.</p>
+            }
+          </div>
+
+          <div class="dq-field">
+            <label class="dq-label" for="negocio-descripcion">Descripción</label>
+            <textarea
+              id="negocio-descripcion"
+              class="dq-textarea"
+              placeholder="Cuéntales qué ofreces a tus clientes."
+              formControlName="description"
+            ></textarea>
+            @if (form.controls.description.touched && form.controls.description.invalid) {
+              <p class="dq-field__error">Agrega una descripción de al menos 10 caracteres.</p>
+            }
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2 class="form-section__title">Ubicación y contacto</h2>
+
+          <div class="dq-field">
+            <label class="dq-label" for="negocio-direccion">Dirección</label>
+            <input
+              id="negocio-direccion"
+              class="dq-input"
+              type="text"
+              placeholder="Calle, número y municipio"
+              formControlName="address"
+            />
+            @if (form.controls.address.touched && form.controls.address.invalid) {
+              <p class="dq-field__error">Escribe la dirección del negocio.</p>
+            }
+          </div>
+
+          <div class="dq-field">
+            <label class="dq-label" for="negocio-telefono">Teléfono</label>
+            <input
+              id="negocio-telefono"
+              class="dq-input"
+              type="tel"
+              placeholder="Ej. 347 000 0000"
+              formControlName="phone"
+            />
+            @if (form.controls.phone.touched && form.controls.phone.invalid) {
+              <p class="dq-field__error">Escribe un teléfono válido.</p>
+            }
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button class="dq-btn dq-btn--full" type="submit" [disabled]="saving()">
+            @if (mode() === 'edit') {
+              {{ saving() ? 'Guardando…' : 'Guardar cambios' }}
+            } @else {
+              {{ saving() ? 'Publicando…' : 'Publicar' }}
+            }
+          </button>
+          <button class="dq-btn dq-btn--ghost dq-btn--full" type="button" (click)="cancel()">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    } @else {
+      <div class="mi-negocio-loading dq-skeleton"></div>
+    }
+  </div>
+</div>
