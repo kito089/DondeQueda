@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.featured-card {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.featured-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}

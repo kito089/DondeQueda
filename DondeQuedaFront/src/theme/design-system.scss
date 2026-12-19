@@ -1,0 +1,978 @@
+/* ============================================================
+   Sistema de diseño de DondeQueda
+   Basado en los frames de Figma: fondo crema, cabeceras verde
+   oliva, tarjetas con borde suave y tipografía Inter.
+   ============================================================ */
+
+:root {
+  --ink: #181f11;
+  --line: rgba(24, 31, 17, 0.14);
+  --line-strong: rgba(24, 31, 17, 0.34);
+  --muted: rgba(24, 31, 17, 0.72);
+  --muted-soft: rgba(24, 31, 17, 0.56);
+  --surface: #f4e9d8;
+  --surface-raised: #fbf5ea;
+  --shadow-card: 0 10px 30px rgba(35, 40, 24, 0.06);
+}
+
+html,
+body {
+  background: var(--surface);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--ion-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+button {
+  color: inherit;
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ------------------------------------------------------------
+   Contenedor de pantalla
+   ------------------------------------------------------------ */
+.dq-page {
+  min-height: 100%;
+  padding-bottom: 24px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.dq-page__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 20px 0;
+}
+
+/* ------------------------------------------------------------
+   Cabecera verde (el "hero" de todas las pantallas)
+   ------------------------------------------------------------ */
+.dq-header {
+  position: relative;
+  padding: calc(20px + env(safe-area-inset-top)) 20px 24px;
+  border-radius: 0 0 24px 24px;
+  background: var(--verdepk);
+  color: var(--ink);
+}
+
+.dq-header__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dq-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.dq-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.dq-brand__mark {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.dq-brand__mark img {
+  width: 22px;
+  height: 22px;
+}
+
+.dq-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.dq-brand__name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.dq-brand__tagline {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink);
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.dq-header__headline {
+  margin: 18px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.dq-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.dq-page-title {
+  margin: 12px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.dq-page-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.dq-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 15px;
+  background: var(--cafepk);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   Botones redondos de la cabecera
+   ------------------------------------------------------------ */
+.dq-icon-button {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dq-icon-button img {
+  width: 20px;
+  height: 20px;
+}
+
+.dq-icon-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 31, 17, 0.18);
+}
+
+.dq-icon-button:active {
+  transform: scale(0.96);
+}
+
+/* ------------------------------------------------------------
+   Buscador
+   ------------------------------------------------------------ */
+.dq-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin-top: 16px;
+  padding: 0 12px 0 14px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.dq-search__icon {
+  flex: 0 0 20px;
+  opacity: 0.75;
+}
+
+.dq-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.dq-search__input::placeholder {
+  color: var(--ink);
+  opacity: 0.62;
+}
+
+.dq-search__filter {
+  display: grid;
+  flex: 0 0 20px;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------
+   Chips / filtros
+   ------------------------------------------------------------ */
+.dq-chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dq-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.dq-chip {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dq-chip.is-active {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* ------------------------------------------------------------
+   Secciones y tarjetas
+   ------------------------------------------------------------ */
+.dq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dq-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dq-section__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dq-section__meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted-soft);
+}
+
+.dq-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.dq-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.dq-card--flat {
+  box-shadow: var(--shadow-card);
+}
+
+/* ------------------------------------------------------------
+   Grid de categorías
+   ------------------------------------------------------------ */
+.dq-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 8px;
+}
+
+.category-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.category-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 54px;
+  border-radius: 17px;
+  transition: transform 0.15s ease;
+}
+
+.category-tile__icon img {
+  width: 32px;
+  height: 32px;
+}
+
+.category-tile__icon--cafe {
+  background: var(--cafepk);
+}
+
+.category-tile__icon--verde {
+  background: var(--verdepk);
+}
+
+.category-tile__label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.category-tile:hover .category-tile__icon {
+  transform: translateY(-2px);
+}
+
+.category-tile:active .category-tile__icon {
+  transform: scale(0.95);
+}
+
+/* ------------------------------------------------------------
+   Tarjeta de negocio (listado)
+   ------------------------------------------------------------ */
+.business-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.business-card__photo {
+  width: 88px;
+  height: 100%;
+  min-height: 118px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.business-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.business-card__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.business-card__desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+  opacity: 0.86;
+}
+
+.business-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.business-card__meta img {
+  width: 13px;
+  height: 13px;
+}
+
+.business-card__meta span {
+  font-weight: 400;
+}
+
+.business-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.business-card__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.business-card__badge--open {
+  background: var(--verdepk);
+  color: var(--ink);
+}
+
+.business-card__badge--closed {
+  background: rgba(24, 31, 17, 0.1);
+  color: var(--muted);
+}
+
+.business-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.business-card__action img {
+  width: 15px;
+  height: 15px;
+}
+
+.business-card__action:last-child {
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------
+   Tarjeta compacta de favoritos
+   ------------------------------------------------------------ */
+.featured-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.featured-card__photo {
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+}
+
+.featured-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 9px 10px;
+}
+
+.featured-card__name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.featured-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.featured-card__meta img {
+  width: 12px;
+  height: 12px;
+}
+
+.dq-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------
+   Listas de ajustes
+   ------------------------------------------------------------ */
+.dq-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.dq-list__row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 12px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button.dq-list__row {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+}
+
+.dq-list__row:hover {
+  background: rgba(24, 31, 17, 0.04);
+}
+
+.dq-list__icon {
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.dq-list__icon img {
+  width: 17px;
+  height: 17px;
+}
+
+.dq-list__icon--cafe {
+  background: var(--cafepk);
+}
+
+.dq-list__icon--verde {
+  background: var(--verdepk);
+}
+
+.dq-list__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.dq-list__title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dq-list__subtitle {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dq-list__chevron {
+  flex: 0 0 16px;
+  width: 16px;
+  opacity: 0.7;
+}
+
+.dq-list__separator {
+  height: 1px;
+  background: rgba(24, 31, 17, 0.12);
+}
+
+/* ------------------------------------------------------------
+   Formularios
+   ------------------------------------------------------------ */
+.dq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.dq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dq-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dq-input,
+.dq-select,
+.dq-textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  outline: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dq-input::placeholder,
+.dq-textarea::placeholder {
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+.dq-input:focus,
+.dq-select:focus,
+.dq-textarea:focus {
+  border-color: var(--verdepk);
+  box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.18);
+}
+
+.dq-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.dq-field__error {
+  margin: 0;
+  color: #a4301f;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.dq-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.dq-hint img {
+  flex: 0 0 15px;
+  width: 15px;
+  margin-top: 2px;
+}
+
+/* ------------------------------------------------------------
+   Botones
+   ------------------------------------------------------------ */
+.dq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.dq-btn img {
+  width: 17px;
+  height: 17px;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.dq-btn:hover {
+  opacity: 0.92;
+}
+
+.dq-btn:active {
+  transform: scale(0.99);
+}
+
+.dq-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dq-btn--full {
+  width: 100%;
+}
+
+.dq-btn--ghost {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.dq-btn--ghost img {
+  filter: none;
+}
+
+.dq-btn--cafe {
+  background: var(--cafepk);
+  color: var(--ink);
+}
+
+.dq-btn--cafe img {
+  filter: none;
+}
+
+.dq-btn__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   Estados vacíos / avisos
+   ------------------------------------------------------------ */
+.dq-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.dq-empty__icon {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  border-radius: 19px;
+  background: var(--cafepk);
+}
+
+.dq-empty__icon img {
+  width: 34px;
+  height: 34px;
+}
+
+.dq-empty__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dq-empty__text {
+  margin: 0;
+  max-width: 320px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.dq-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.dq-note img {
+  flex: 0 0 18px;
+  width: 18px;
+}
+
+.dq-loading {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dq-skeleton {
+  border-radius: 18px;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 31, 17, 0.06) 25%,
+    rgba(24, 31, 17, 0.12) 37%,
+    rgba(24, 31, 17, 0.06) 63%
+  );
+  background-size: 400% 100%;
+  animation: dq-shimmer 1.4s ease infinite;
+}
+
+@keyframes dq-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* ------------------------------------------------------------
+   Responsive: a partir de tablet se ensanchan las tarjetas
+   ------------------------------------------------------------ */
+@media (min-width: 560px) {
+  .dq-page__body {
+    padding: 26px 28px 0;
+  }
+
+  .dq-header {
+    padding: calc(24px + env(safe-area-inset-top)) 28px 28px;
+  }
+
+  .dq-category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dq-featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .business-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    padding: 13px;
+  }
+
+  .business-card__photo {
+    width: 112px;
+    min-height: 126px;
+  }
+}
+
+@media (min-width: 960px) {
+  .dq-page__body {
+    padding: 32px 40px 0;
+  }
+
+  .dq-header {
+    padding: calc(30px + env(safe-area-inset-top)) 40px 34px;
+  }
+
+  .dq-page-title {
+    font-size: 34px;
+  }
+
+  .dq-header__headline {
+    font-size: 34px;
+  }
+
+  .dq-category-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+
+  .dq-featured-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dq-section__title {
+    font-size: 20px;
+  }
+}

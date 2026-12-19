@@ -1,0 +1,184 @@
+:host {
+  display: block;
+}
+
+.mi-negocio-body {
+  max-width: 720px;
+  margin: 0;
+}
+
+.mi-negocio-loading {
+  height: 320px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.status-badge img {
+  width: 13px;
+  height: 13px;
+}
+
+.status-badge--published {
+  background: var(--verdepk);
+}
+
+.status-badge--draft {
+  background: var(--cafepk);
+}
+
+.publication-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.publication-card__cover {
+  width: 100%;
+  height: 192px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.publication-card__data {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.publication-card__category {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.publication-card__name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.publication-card__description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.publication-card__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.publication-card__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.publication-card__row img {
+  flex: 0 0 16px;
+  width: 16px;
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checklist__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checklist__icon {
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--verdepk);
+}
+
+.checklist__icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.checklist__title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.checklist__text {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.delete-link {
+  align-self: center;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.delete-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(164, 48, 31, 0.35);
+  border-radius: 14px;
+  background: rgba(164, 48, 31, 0.06);
+}
+
+.delete-confirm p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.delete-confirm__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.delete-confirm__actions .dq-btn {
+  flex: 1;
+  min-height: 42px;
+  font-size: 13px;
+}
+
+.delete-confirm__danger {
+  background: #a4301f;
+  color: #fff;
+}

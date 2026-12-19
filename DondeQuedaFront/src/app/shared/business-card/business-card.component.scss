@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.business-card {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.business-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+
+.business-card__photo {
+  min-height: 118px;
+}
+
+@media (min-width: 560px) {
+  .business-card__photo {
+    min-height: 126px;
+  }
+}

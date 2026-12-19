@@ -19,7 +19,7 @@
   box-sizing: border-box;
   min-height: 100vh;
   min-height: 100dvh;
-  padding-left: 24px;
+  padding-left: calc(24px + env(safe-area-inset-left));
   background: var(--blancopk, #f4e9d8);
   color: var(--textopk, #13180e);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -248,7 +248,8 @@
   justify-content: center;
   box-sizing: border-box;
   min-width: 0;
-  padding: 48px clamp(24px, 6vw, 140px) 56px;
+  padding: 48px clamp(24px, 6vw, 140px)
+    calc(56px + env(safe-area-inset-bottom));
 }
 
 .auth__inner {
@@ -354,6 +355,14 @@
   color: var(--textopk, #13180e);
   font: inherit;
   font-size: 14px;
+}
+
+/* Oculta los iconos nativos de "mostrar contraseña" de Edge/IE. */
+.field__control-input::-ms-reveal,
+.field__control-input::-ms-clear,
+.field__control-input::-webkit-credentials-auto-fill-button,
+.field__control-input::-webkit-textfield-decoration-container {
+  display: none;
 }
 
 .field__control-input::placeholder {
@@ -471,6 +480,22 @@
   transform: scale(0.995);
 }
 
+.submit:disabled {
+  opacity: 0.62;
+  cursor: wait;
+}
+
+.login-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(179, 38, 30, 0.28);
+  border-radius: 10px;
+  background: rgba(179, 38, 30, 0.06);
+  color: #8f1f18;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .login-form__signup {
   display: flex;
   align-items: center;
@@ -542,7 +567,10 @@
   .auth {
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 32px 24px 40px;
+    padding: calc(32px + env(safe-area-inset-top))
+      calc(24px + env(safe-area-inset-right))
+      calc(40px + env(safe-area-inset-bottom))
+      calc(24px + env(safe-area-inset-left));
   }
 
   .login-form {

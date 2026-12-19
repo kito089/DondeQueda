@@ -1,0 +1,102 @@
+<div class="dq-page">
+  <header class="dq-header">
+    <div class="dq-header__top">
+      <a class="dq-brand" routerLink="/inicio">
+        <span class="dq-brand__mark">
+          <img src="assets/icons/pin.svg" alt="" />
+        </span>
+        <span class="dq-brand__text">
+          <span class="dq-brand__name">DondeQueda?</span>
+          <span class="dq-brand__tagline">Tu guía de negocios locales</span>
+        </span>
+      </a>
+
+      <div class="dq-header__actions">
+        <button class="dq-icon-button" type="button" aria-label="Ver ubicación">
+          <img src="assets/icons/map.svg" alt="" />
+        </button>
+      </div>
+    </div>
+
+    <h1 class="dq-header__headline">
+      @if (user(); as user) {
+        Hola, {{ user.name.split(' ')[0] }}. ¿Qué buscas hoy?
+      } @else {
+        Encuentra lo que necesitas, cerca.
+      }
+    </h1>
+
+    <form class="dq-search" role="search" (submit)="onSearch($event)">
+      <img class="dq-search__icon" src="assets/icons/search.svg" alt="" />
+      <input
+        class="dq-search__input"
+        type="search"
+        placeholder="¿Qué estás buscando hoy?"
+        aria-label="Buscar negocios"
+        [value]="query()"
+        (input)="onInput($event)"
+      />
+      <button class="dq-search__filter" type="submit" aria-label="Buscar">
+        <img src="assets/icons/filter.svg" alt="" />
+      </button>
+    </form>
+  </header>
+
+  <div class="dq-page__body">
+    <section class="dq-section">
+      <div class="dq-section__head">
+        <h2 class="dq-section__title">Explora por categoría</h2>
+        <a class="dq-section__link" routerLink="/categorias">
+          Ver todas
+          <img src="assets/icons/chevron.svg" alt="" />
+        </a>
+      </div>
+
+      @if (loading()) {
+        <div class="home-loading">
+          @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+            <div class="home-loading__tile dq-skeleton"></div>
+          }
+        </div>
+      } @else {
+        <div class="dq-category-grid">
+          @for (category of categories(); track category.id) {
+            <app-category-tile [category]="category" />
+          }
+        </div>
+      }
+    </section>
+
+    <section class="dq-section">
+      <div class="dq-section__head">
+        <h2 class="dq-section__title">Favoritos de la comunidad</h2>
+        <a class="dq-section__link" routerLink="/categorias">
+          Ver más
+          <img src="assets/icons/chevron.svg" alt="" />
+        </a>
+      </div>
+
+      <div class="dq-featured-grid">
+        @for (item of featured(); track item.id) {
+          <app-featured-business [business]="item" />
+        }
+      </div>
+    </section>
+
+    <section class="dq-section">
+      <div class="dq-section__head">
+        <h2 class="dq-section__title">Cerca de ti</h2>
+        <a class="dq-section__link" routerLink="/categorias">
+          Explorar
+          <img src="assets/icons/chevron.svg" alt="" />
+        </a>
+      </div>
+
+      <div class="business-list">
+        @for (item of nearby(); track item.id) {
+          <app-business-card [business]="item" />
+        }
+      </div>
+    </section>
+  </div>
+</div>

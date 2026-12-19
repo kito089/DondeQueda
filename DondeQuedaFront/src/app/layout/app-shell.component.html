@@ -1,0 +1,104 @@
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <a class="app-sidebar__brand" routerLink="/inicio">
+      <span class="app-sidebar__mark">
+        <img src="assets/icons/pin.svg" alt="" />
+      </span>
+      <span class="app-sidebar__brand-text">
+        <strong>DondeQueda?</strong>
+        <small>Tu guía de negocios locales</small>
+      </span>
+    </a>
+
+    <nav class="app-sidebar__nav" aria-label="Navegación principal">
+      <a
+        class="app-sidebar__link"
+        routerLink="/inicio"
+        [class.is-active]="activeSection() === 'inicio'"
+      >
+        <img src="assets/icons/home.svg" alt="" />
+        Inicio
+      </a>
+      <a
+        class="app-sidebar__link"
+        routerLink="/categorias"
+        [class.is-active]="activeSection() === 'categorias'"
+      >
+        <img src="assets/icons/grid.svg" alt="" />
+        Categorías
+      </a>
+      <a
+        class="app-sidebar__link"
+        routerLink="/mi-negocio"
+        [class.is-active]="activeSection() === 'negocio'"
+      >
+        <img src="assets/icons/store.svg" alt="" />
+        Mi negocio
+      </a>
+      <a
+        class="app-sidebar__link"
+        routerLink="/perfil"
+        [class.is-active]="activeSection() === 'perfil'"
+      >
+        <img src="assets/icons/user.svg" alt="" />
+        Perfil
+      </a>
+    </nav>
+
+    <div class="app-sidebar__spacer"></div>
+
+    <a class="app-sidebar__user" routerLink="/perfil">
+      @if (user(); as user) {
+        <img class="app-sidebar__avatar" [src]="user.avatar" [alt]="user.name" />
+        <span class="app-sidebar__user-text">
+          <strong>{{ user.name }}</strong>
+          <small>{{ user.email }}</small>
+        </span>
+      } @else {
+        <span class="app-sidebar__avatar app-sidebar__avatar--empty">
+          <img src="assets/icons/user.svg" alt="" />
+        </span>
+        <span class="app-sidebar__user-text">
+          <strong>Invitado</strong>
+          <small>Inicia sesión</small>
+        </span>
+      }
+    </a>
+
+    <p class="app-sidebar__foot">© 2026 DondeQueda?</p>
+  </aside>
+
+  <main class="app-main" #appMain>
+    <router-outlet></router-outlet>
+  </main>
+
+  <nav class="app-tabbar" aria-label="Navegación móvil">
+    <a
+      class="app-tabbar__item"
+      routerLink="/inicio"
+      [class.is-active]="activeSection() === 'inicio'"
+    >
+      <span class="app-tabbar__pill"></span>
+      <img src="assets/icons/home.svg" alt="" />
+      <span>Inicio</span>
+    </a>
+    <a
+      class="app-tabbar__item"
+      routerLink="/categorias"
+      [class.is-active]="activeSection() === 'categorias'"
+    >
+      <span class="app-tabbar__pill"></span>
+      <img src="assets/icons/grid.svg" alt="" />
+      <span>Categorías</span>
+    </a>
+    <a
+      class="app-tabbar__item"
+      routerLink="/perfil"
+      [class.is-active]="activeSection() === 'perfil'"
+    >
+      <span class="app-tabbar__pill"></span>
+      <img src="assets/icons/user.svg" alt="" />
+      <span>Perfil</span>
+    </a>
+  </nav>
+</div>

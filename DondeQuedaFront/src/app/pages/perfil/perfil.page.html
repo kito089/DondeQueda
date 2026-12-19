@@ -1,0 +1,150 @@
+<div class="dq-page">
+  <header class="dq-header">
+    <div class="dq-header__top">
+      <a class="dq-brand" routerLink="/inicio">
+        <span class="dq-brand__mark">
+          <img src="assets/icons/pin.svg" alt="" />
+        </span>
+        <span class="dq-brand__text">
+          <span class="dq-brand__name">DondeQueda?</span>
+          <span class="dq-brand__tagline">Tu guía de negocios locales</span>
+        </span>
+      </a>
+
+      <div class="dq-header__actions">
+        <button class="dq-icon-button" type="button" aria-label="Ver ubicación">
+          <img src="assets/icons/map.svg" alt="" />
+        </button>
+      </div>
+    </div>
+
+    <h1 class="dq-page-title">Mi perfil</h1>
+    <p class="dq-page-subtitle">Administra tu cuenta y tus preferencias.</p>
+  </header>
+
+  <div class="dq-page__body perfil-body">
+    @if (pending(); as pending) {
+      <div class="dq-note">
+        <img src="assets/icons/info.svg" alt="" />
+        <span>{{ pending }} estará disponible próximamente.</span>
+      </div>
+    }
+
+    @if (profile(); as account) {
+      <section class="dq-card account-card">
+        <img class="account-card__avatar" [src]="account.avatar" [alt]="account.name" />
+        <div class="account-card__data">
+          <h2 class="account-card__name">{{ account.name }}</h2>
+          <p class="account-card__email">{{ account.email }}</p>
+        </div>
+        <a class="account-card__edit" routerLink="/perfil/editar">
+          <img src="assets/icons/edit.svg" alt="" />
+          Editar
+        </a>
+      </section>
+    } @else if (user(); as account) {
+      <section class="dq-card account-card">
+        <img class="account-card__avatar" [src]="account.avatar" [alt]="account.name" />
+        <div class="account-card__data">
+          <h2 class="account-card__name">{{ account.name }}</h2>
+          <p class="account-card__email">{{ account.email }}</p>
+        </div>
+        <a class="account-card__edit" routerLink="/perfil/editar">
+          <img src="assets/icons/edit.svg" alt="" />
+          Editar
+        </a>
+      </section>
+    }
+
+    <section class="dq-section">
+      <h2 class="dq-section__title">Mi actividad</h2>
+
+      <div class="dq-list">
+        <button class="dq-list__row" type="button" (click)="showPending('Lugares guardados')">
+          <span class="dq-list__icon dq-list__icon--cafe">
+            <img src="assets/icons/heart.svg" alt="" />
+          </span>
+          <span class="dq-list__text">
+            <span class="dq-list__title">Lugares guardados</span>
+            <span class="dq-list__subtitle">Tus negocios favoritos</span>
+          </span>
+          <img class="dq-list__chevron" src="assets/icons/chev.svg" alt="" />
+        </button>
+
+        <div class="dq-list__separator"></div>
+
+        <button class="dq-list__row" type="button" (click)="showPending('Ubicación')">
+          <span class="dq-list__icon dq-list__icon--verde">
+            <img src="assets/icons/pin-small.svg" alt="" />
+          </span>
+          <span class="dq-list__text">
+            <span class="dq-list__title">Ubicación</span>
+            <span class="dq-list__subtitle">Define tu zona de búsqueda</span>
+          </span>
+          <img class="dq-list__chevron" src="assets/icons/chev.svg" alt="" />
+        </button>
+
+        <div class="dq-list__separator"></div>
+
+        <a class="dq-list__row" routerLink="/mi-negocio">
+          <span class="dq-list__icon dq-list__icon--cafe">
+            <img src="assets/icons/store.svg" alt="" />
+          </span>
+          <span class="dq-list__text">
+            <span class="dq-list__title">Mi negocio</span>
+            <span class="dq-list__subtitle">Administra tu ficha pública</span>
+          </span>
+          <img class="dq-list__chevron" src="assets/icons/chev.svg" alt="" />
+        </a>
+      </div>
+    </section>
+
+    <section class="dq-section">
+      <h2 class="dq-section__title">Preferencias</h2>
+
+      <div class="dq-list">
+        <button class="dq-list__row" type="button" (click)="showPending('Notificaciones')">
+          <span class="dq-list__icon dq-list__icon--verde">
+            <img src="assets/icons/bell.svg" alt="" />
+          </span>
+          <span class="dq-list__text">
+            <span class="dq-list__title">Notificaciones</span>
+            <span class="dq-list__subtitle">Elige qué avisos recibir</span>
+          </span>
+          <img class="dq-list__chevron" src="assets/icons/chev.svg" alt="" />
+        </button>
+
+        <div class="dq-list__separator"></div>
+
+        <button class="dq-list__row" type="button" (click)="showPending('Privacidad')">
+          <span class="dq-list__icon dq-list__icon--cafe">
+            <img src="assets/icons/lock.svg" alt="" />
+          </span>
+          <span class="dq-list__text">
+            <span class="dq-list__title">Privacidad</span>
+            <span class="dq-list__subtitle">Controla tus datos y permisos</span>
+          </span>
+          <img class="dq-list__chevron" src="assets/icons/chev.svg" alt="" />
+        </button>
+
+        <div class="dq-list__separator"></div>
+
+        <button class="dq-list__row" type="button" (click)="showPending('Ayuda')">
+          <span class="dq-list__icon dq-list__icon--verde">
+            <img src="assets/icons/help.svg" alt="" />
+          </span>
+          <span class="dq-list__text">
+            <span class="dq-list__title">Ayuda</span>
+            <span class="dq-list__subtitle">Resuelve dudas sobre DondeQueda?</span>
+          </span>
+          <img class="dq-list__chevron" src="assets/icons/chev.svg" alt="" />
+        </button>
+      </div>
+    </section>
+
+    <button class="logout" type="button" (click)="logout()">
+      <img src="assets/icons/logout.svg" alt="" />
+      Cerrar sesión
+    </button>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+@let item = business();
+
+<article class="business-card">
+  <img
+    class="business-card__photo"
+    [src]="item.image"
+    [alt]="'Foto de ' + item.name"
+    loading="lazy"
+  />
+
+  <div class="business-card__body">
+    <h3 class="business-card__name">{{ item.name }}</h3>
+    <p class="business-card__desc">{{ item.description }}</p>
+
+    <div class="business-card__meta">
+      <img src="assets/icons/star.svg" alt="" />
+      <strong>{{ item.rating.toFixed(1) }} ({{ item.reviews }})</strong>
+      <span>· {{ item.distance }}</span>
+    </div>
+
+    <div class="business-card__footer">
+      <span
+        class="business-card__badge"
+        [class.business-card__badge--open]="item.open"
+        [class.business-card__badge--closed]="!item.open"
+      >
+        {{ item.open ? 'Abierto ahora' : 'Cerrado' }}
+      </span>
+
+      <a class="business-card__action" [href]="callUrl()">
+        <img src="assets/icons/phone.svg" alt="" />
+        Llamar
+      </a>
+
+      <a
+        class="business-card__action"
+        [href]="routeUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img src="assets/icons/map.svg" alt="" />
+        Ruta
+      </a>
+    </div>
+  </div>
+</article>

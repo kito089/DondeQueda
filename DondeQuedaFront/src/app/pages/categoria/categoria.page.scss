@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.dq-brand__name--sm {
+  font-size: 16px;
+}
+
+.categoria-brand {
+  gap: 0;
+}
+
+.categoria-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.categoria-loading__card {
+  height: 144px;
+}
+
+.business-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 960px) {
+  .business-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
